@@ -1,0 +1,21 @@
+# Data files (contain proprietary/sensitive booking data)
+*.xlsx
+*.xls
+*.csv
+
+# Word documents
+*.docx
+*.doc
+
+# Unpacked document internals
+unpacked/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
