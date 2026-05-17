@@ -8,10 +8,13 @@ Year-over-Year booking revenue comparison for a mid-size vacation rental portfol
 
 Same Store Sales (SSS) analysis compares revenue performance only for properties that existed in **both** periods — isolating organic growth from portfolio expansion. This project builds a complete pipeline from raw PMS data to executive-ready dashboards.
 
-**Key findings:**
-- Identified top 10 properties driving YoY revenue decline
-- Quantified channel mix shift from Direct Booking to OTA channels
-- Built automated pacing model comparing YTD 2026 vs. 2025 at matching calendar windows
+**Key results:**
+- **41 same-store properties** qualified for YoY comparison (active in both 2025 and 2026)
+- Portfolio revenue is tracked across **5 standardized channels**: Airbnb, Booking.com, VRBO, Direct Booking, and Others — mapped from 25+ raw PMS status codes
+- Identified the **top 10 properties** with the largest Direct Booking revenue decline, quantifying revenue, reservation count, and booked nights lost per unit
+- Built a **channel cannibalization analysis** showing whether OTA growth (Airbnb/VRBO) displaced Direct Booking revenue at the unit level
+- **Price tier segmentation** (Luxury / Mid / Budget based on 2025 ADR) revealed which tiers are most dependent on OTA channels vs. direct
+- Automated **pacing model** classifies each property into 4 tiers: Pacing Ahead (>10%), Ahead (0-10%), Behind (0-10%), Behind (>10%)
 
 ---
 
@@ -100,9 +103,29 @@ The analysis flows through a series of SQL queries built on a shared CTE archite
 
 ---
 
-## Data Notes
+## Methodology
 
 - Revenue is measured by **booking creation date** (not stay date)
-- Combined/double listings are split equally across component properties
-- The 2025 comparison window is dynamically trimmed to match the latest 2026 data point
-- Commission rates are industry estimates — adjust to match actual contract terms
+- Only properties with revenue in **both** 2025 and 2026 qualify for SSS comparison
+- Combined/double listings (e.g., "Dragonfly and Flamingo") are split equally across component properties
+- The 2025 comparison window is **dynamically trimmed** to match the latest 2026 data point, ensuring an apples-to-apples YTD comparison
+- Commission rates in the channel performance analysis are industry estimates (Airbnb 3%, Booking.com 15%, VRBO 5%, Direct 3% processing) — adjust to match actual contract terms
+
+---
+
+## Analysis Outputs
+
+The Python scripts generate a multi-tab Excel dashboard (`SSS_Dashboard.xlsx`) with:
+
+| Sheet | Contents |
+|-------|----------|
+| Overview | Portfolio headline KPIs, segment-level summary with YoY metrics |
+| YoY by Channel | Revenue by channel (2025 vs 2026), bar chart + pie chart for channel share |
+| Property Ranking | All 41 SSS properties ranked worst-to-best by YoY %, with pacing status and dominant channel |
+| Detail | Flat property x channel dataset ready for BI tools |
+| Direct Booking Summary | Portfolio-wide direct booking KPIs: revenue, reservations, nights, ABV, ADR proxy |
+| Direct Booking by Unit | Per-unit direct booking metrics with YoY comparison |
+| Top 10 Website Losses | Units with largest direct booking decline: revenue, reservations, and nights lost |
+| Channel Cannibalization | Did OTA growth displace direct bookings? Portfolio and unit-level analysis |
+| Price Tier Analysis | Channel mix by price tier (Luxury / Mid / Budget) |
+| Monthly YoY | Month-by-month revenue comparison (Jan-Apr), total and by channel |
